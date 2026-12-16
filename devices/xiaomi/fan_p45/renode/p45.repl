@@ -1,0 +1,35 @@
+// Application-entry fixture for the inferred HT32F50230-compatible MCU.
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xC0
+    systickFrequency: 20000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0"
+    nvic: nvic
+
+flash: Memory.MappedMemory @ sysbus 0x0
+    size: 0x8000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x1000
+
+clock: Miscellaneous.HT32Clock @ sysbus 0x40088000
+    bftm: bftm
+    uart0: uart0
+    uart1: uart1
+    nvic: nvic
+flashController: Miscellaneous.HT32Flash @ sysbus 0x40080000
+afio: Miscellaneous.HT32Afio @ sysbus 0x40022000
+gpioA: Miscellaneous.HT32Gpio @ sysbus 0x400B0000
+gpioB: Miscellaneous.HT32Gpio @ sysbus 0x400B2000
+uart0: Miscellaneous.HT32Uart @ sysbus 0x40001000
+    IRQ -> nvic@25
+uart1: Miscellaneous.HT32Uart @ sysbus 0x40041000
+    IRQ -> nvic@26
+controller: Miscellaneous.P45ControllerPeer @ sysbus
+    uart: uart1
+bftm: Miscellaneous.HT32BasicTimer @ sysbus 0x40076000
+    IRQ -> nvic@17
+pwm: Miscellaneous.HT32PwmConfiguration @ sysbus 0x40071000
+watchdog: Miscellaneous.HT32Watchdog @ sysbus 0x40068000

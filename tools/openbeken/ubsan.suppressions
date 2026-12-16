@@ -1,0 +1,3 @@
+# Appended to upstream's platforms/linux/ubsan.suppressions for host-ubsan runs.
+# http_fns.c:402 BIT_CHECK(g_hiddenChannels, i) shifts a 32-bit int by up to CHANNEL_MAX 64 (upstream 989ac1eb, #1327).
+shift-exponent:http_fn_index

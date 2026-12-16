@@ -1,0 +1,1 @@
+miotAllowNetworkReset 1

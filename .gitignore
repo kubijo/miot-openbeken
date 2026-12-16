@@ -1,0 +1,17 @@
+/.tmp/
+
+# Tool-owned build workspaces, caches, and generated editor data.
+*.pyc
+.state
+.venv
+__pycache__
+compile_commands.json
+result
+result-*
+
+# Private bench material.
+*.dsdata
+private
+secrets.yaml
+# Digilent's libdwf writes runtime errors into the working directory.
+DebugErc.log

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "A: 8 KB heap, no batching (upstream)",
+    "build": "Built on Dec 15 2026 15:15:40 version 1.18.326-27-gea36328e-without.ec714a19-undefined.ENABLE_HTTP_BATCHING",
+    "requests": 720,
+    "incomplete": 0,
+    "refused": 2,
+    "median_ms": 243.29530200066074,
+    "p99_ms": 3561.741511849523,
+    "max_ms": 6102.536164000412
+  },
+  {
+    "label": "B: 14 KB heap, no batching",
+    "build": "Built on Dec 15 2026 15:15:40 version 1.18.326-27-gea36328e-undefined.ENABLE_HTTP_BATCHING",
+    "requests": 771,
+    "incomplete": 0,
+    "refused": 1,
+    "median_ms": 308.75040600221837,
+    "p99_ms": 2592.9964136001217,
+    "max_ms": 5485.649957998248
+  },
+  {
+    "label": "C: 14 KB heap, batching (this PR)",
+    "build": "Built on Dec 15 2026 15:15:40 version 1.18.326-27-gea36328e",
+    "requests": 802,
+    "incomplete": 0,
+    "refused": 0,
+    "median_ms": 79.97680100015714,
+    "p99_ms": 2494.5169555405664,
+    "max_ms": 2672.272862997488
+  }
+]

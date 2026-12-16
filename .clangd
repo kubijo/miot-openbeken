@@ -1,0 +1,27 @@
+If:
+  PathMatch: [repos/OpenBK7231T_App/.*, 'tools/openbeken/\.state/.*']
+CompileFlags:
+  CompilationDatabase: tools/openbeken/.state/ide
+Index:
+  Background: Build
+---
+If:
+  PathMatch: 'tools/openbeken/peer\.c'
+CompileFlags:
+  CompilationDatabase: tools/openbeken/.state/peer-ide
+Index:
+  Background: Build
+---
+If:
+  PathMatch: 'tools/openbeken/queue_check\.c'
+CompileFlags:
+  CompilationDatabase: tools/openbeken/.state/queue-ide
+Index:
+  Background: Build
+---
+If:
+  PathMatch: 'tools/openbeken/flash_vars\.c'
+CompileFlags:
+  CompilationDatabase: tools/openbeken/.state/flash-vars/ide
+Index:
+  Background: Build

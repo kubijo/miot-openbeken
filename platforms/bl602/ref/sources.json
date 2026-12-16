@@ -1,0 +1,22 @@
+[
+  {
+    "file": "bouffalolab-bl602-bl604-datasheet.pdf",
+    "url": "https://raw.githubusercontent.com/bouffalolab/bl_docs/665e7daa84b498a767e656f458f26aca3be4fd45/BL602_DS/en/BL602_BL604_DS_1.6_en.pdf",
+    "sha256": "8899582a7ffec49b090b4e1828627be025e06ed6aea520aad10ea68d4263a036"
+  },
+  {
+    "file": "bouffalolab-bl602-bl604-rm.pdf",
+    "url": "https://raw.githubusercontent.com/bouffalolab/bl_docs/665e7daa84b498a767e656f458f26aca3be4fd45/BL602_RM/en/BL602_BL604_RM_1.2_en.pdf",
+    "sha256": "abdcd7e3b9b967e6c659da9788944a6d04f3074ce727f220caed160323ae5c27"
+  },
+  {
+    "file": "bouffalolab-bl602-isp.rst",
+    "url": "https://raw.githubusercontent.com/bouffalolab/bl_docs/665e7daa84b498a767e656f458f26aca3be4fd45/BL602_ISP/zh_CN/RST/602_isp.rst",
+    "sha256": "2eff531276c2a1d5a13518fe44abd195f450ecd22c38704ba003d57f8aca9b28"
+  },
+  {
+    "file": "pine64-pinenut-01s-schematic.pdf",
+    "url": "https://files.pine64.org/doc/Pinenut/Pinenut-01S%20V1.01%20SCH.pdf",
+    "sha256": "517eebd54d9f1d89d59312c76ee6ae4f5951164f3e0a107f3554072944b92dce"
+  }
+]

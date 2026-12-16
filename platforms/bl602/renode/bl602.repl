@@ -1,0 +1,58 @@
+// Application-entry fixture, after a synthetic bootloader handoff.
+cpu: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imfc_zicsr_zifencei"
+    privilegedArchitecture: PrivilegedArchitecture.PrivUnratified
+    timeProvider: clint
+
+// The time CSR is needed by the mask ROM's polling delays.
+clint: IRQControllers.CoreLevelInterruptor @ sysbus 0x02000000
+    frequency: 10000000
+    [0, 1] -> interruptController@[3, 7]
+
+rom: Memory.MappedMemory @ sysbus 0x21000000
+    size: 0x20000
+
+flash: Memory.MappedMemory @ sysbus 0x23000000
+    size: 0x400000
+
+sram: Memory.MappedMemory @ sysbus 0x42008000
+    size: 0x44000
+
+// SDK reset reasons and low-power retention data.
+retention: Memory.MappedMemory @ sysbus 0x40010000
+    size: 0x1000
+
+flashController: Miscellaneous.BL602FlashController @ sysbus 0x4000B000
+hibernate: Miscellaneous.BL602Hibernate @ sysbus 0x4000F000
+cache: Miscellaneous.BL602Cache @ sysbus 0x40009000
+efuse: Miscellaneous.BL602Efuse @ sysbus 0x40007000
+glb: Miscellaneous.BL602Global @ sysbus 0x40000000
+radio: Miscellaneous.BL602Radio @ sysbus 0x40001000
+powerDown: Miscellaneous.BL602PowerDown @ sysbus 0x4000E000
+phy: Miscellaneous.BL602Phy @ sysbus 0x44C00000
+wifiSystem: Miscellaneous.BL602WifiSystem @ sysbus 0x44900000
+    IRQ -> interruptController@70
+wifiIpc: Miscellaneous.BL602WifiIpc @ sysbus 0x44800000
+    interrupts: wifiSystem
+    HostIRQ -> interruptController@79
+mac: Miscellaneous.BL602Mac @ sysbus 0x44B00000
+    interrupts: wifiSystem
+wifiDma: Miscellaneous.BL602WifiDma @ sysbus 0x44A00000
+agcMemory: Memory.MappedMemory @ sysbus 0x54C0A000
+    size: 0x1000
+adc: Miscellaneous.BL602Adc @ sysbus 0x40002000
+    aon: hibernate
+    glb: glb
+    IRQ -> interruptController@41
+security: Miscellaneous.BL602Security @ sysbus 0x40004000
+dma: Miscellaneous.BL602Dma @ sysbus 0x4000C000
+    adc: adc
+    IRQ -> interruptController@31
+uart0: Miscellaneous.BL602Uart @ sysbus 0x4000A000
+    IRQ -> interruptController@45
+uart1: Miscellaneous.BL602Uart @ sysbus 0x4000A100
+    IRQ -> interruptController@46
+watchdog: Miscellaneous.BL602Watchdog @ sysbus 0x4000A500
+    IRQ -> interruptController@54
+interruptController: Miscellaneous.BL602InterruptController @ sysbus 0x02800000
+    cpu: cpu

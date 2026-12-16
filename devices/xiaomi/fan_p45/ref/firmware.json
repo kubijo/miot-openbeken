@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "file": "xiaomi.fan.p45_mcu_0007_b42a82d8.bin",
+      "model": "xiaomi.fan.p45",
+      "component": "mcu",
+      "version": "0007",
+      "size": 25356,
+      "md5": "b42a82d87ce16b7a4dfb839e49750e0c",
+      "sha256": "05db1997a148df2dc9f66ef7c3ff646095c7336f27c1b93844154d805f30d0bd",
+      "source": "https://fk-res-abroad-cdn.home.mi.com/default/b42a82d87ce16b7a4dfb839e49750e0c_mcu_xiaomi.fan.p45.bin",
+      "regions": [
+        "de",
+        "ru",
+        "sg",
+        "us"
+      ]
+    }
+  ]
+}

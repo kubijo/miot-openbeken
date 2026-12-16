@@ -1,0 +1,3 @@
+[submodule "OpenBK7231T_App"]
+	path = repos/OpenBK7231T_App
+	url = https://github.com/kubijo/OpenBK7231T_App.git

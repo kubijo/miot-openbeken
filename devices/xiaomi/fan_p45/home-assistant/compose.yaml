@@ -1,0 +1,30 @@
+services:
+  broker:
+    image: eclipse-mosquitto@sha256:860aeb5d63ce509508f6dcfb2bc8a1c1dd2bc60555b562b45ce90e52d8dabb0f
+    cpuset: "${LAB_CPUSET}"
+    cpu_shares: 128
+    mem_limit: 256m
+    memswap_limit: 256m
+    user: "${LAB_UID}:${LAB_GID}"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ${LAB_STATE}/broker:/mosquitto/data
+    ports:
+      - "127.0.0.1:${LAB_MQTT_PORT}:1883"
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant@sha256:407b89cd11a8cb67d388d21739a226c74acbbebe1ac59e3b83b11b43ce76b98f
+    cpuset: "${LAB_CPUSET}"
+    cpu_shares: 128
+    mem_limit: 2g
+    memswap_limit: 2g
+    user: "${LAB_UID}:${LAB_GID}"
+    entrypoint: [python3, -m, homeassistant, --config, /config]
+    environment:
+      HOME: /config
+      TZ: UTC
+    volumes:
+      - ${LAB_STATE}/ha:/config
+    ports:
+      - "127.0.0.1:${LAB_HA_PORT}:8123"
+    depends_on:
+      - broker

@@ -1,0 +1,162 @@
+[tool.ruff]
+cache-dir = ".tmp/cache/ruff"
+line-length = 100
+# The pinned Ruff supports syntax targets through 3.14;
+# execution uses Python 3.15.
+target-version = "py314"
+exclude = ["repos", "**/.state"]
+
+[tool.ruff.lint]
+extend-select = [
+    "ARG",
+    "B",
+    "C4",
+    "FBT",
+    "I",
+    "N",
+    "PERF",
+    "PLE",
+    "PLW",
+    "PTH",
+    "RET",
+    "RUF",
+    "SIM",
+    "TID",
+    "UP",
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"json".msg = "Decode JSON with msgspec.json into explicit types."
+"yaml".msg = "Decode YAML with msgspec.yaml into explicit types."
+"tomllib".msg = "Decode TOML with msgspec.toml into explicit types."
+"toml".msg = "Decode TOML with msgspec.toml into explicit types."
+"argparse".msg = "Build command-line interfaces with tyro."
+"click".msg = "Build command-line interfaces with tyro."
+
+[tool.ruff.lint.per-file-ignores]
+# Pytest passes parametrized values positionally.
+"**/tests/**" = ["FBT001", "FBT002"]
+
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
+
+[tool.deptry]
+known_first_party = ["tools", "platforms", "devices"]
+
+[tool.deptry.package_module_name_map]
+paho-mqtt = "paho"
+pycryptodomex = "Cryptodome"
+pyelftools = "elftools"
+pyvcd = "vcd"
+pyyaml = "yaml"
+robotframework = "robot"
+
+[tool.deptry.per_rule_ignores]
+DEP002 = [
+    # Imported by the BL602 SDK's image tools,
+    # which run on this environment.
+    "configobj",
+    "fdt",
+    "pycryptodomex",
+    "toml",
+    # Listed in Renode's robot test requirements.
+    "construct",
+    "psutil",
+    "pyelftools",
+    "pyyaml",
+    "requests",
+    "robotframework-retryfailed",
+    "telnetlib3",
+    # Run as a command by the formatter and checker.
+    "robotframework-robocop",
+]
+
+[tool.basedpyright]
+# Editors pass their own interpreter, which otherwise sets the version.
+pythonVersion = "3.15"
+typeCheckingMode = "strict"
+include = ["tools", "platforms", "devices"]
+exclude = ["**/.state"]
+extraPaths = ["tools"]
+executionEnvironments = [
+    { root = "devices/xiaomi/fan_p45/playwright", extraPaths = [".", "tools", "devices/xiaomi/fan_p45/home-assistant"] },
+    { root = "devices/xiaomi/fan_p45/tests", extraPaths = [".", "tools", "devices/xiaomi/fan_p45/home-assistant"] },
+    { root = "tools/tests", extraPaths = [".", "tools"] },
+    { root = ".", extraPaths = ["tools"] },
+]
+venvPath = ".tmp/venvs"
+venv = "development"
+
+[tool.pytest.ini_options]
+cache_dir = ".tmp/cache/pytest"
+pythonpath = [".", "tools", "devices/xiaomi/fan_p45/home-assistant"]
+testpaths = ["tools/tests", "platforms/*/tests", "devices/*/tests", "devices/*/*/tests"]
+[tool.robocop]
+exclude = ["repos/**", "**/.state/**", ".tmp/**", ".venv/**"]
+cache_dir = ".tmp/cache/robocop"
+
+[tool.robocop.lint]
+# Keyword and test names carry the intent,
+# so documentation settings would restate them.
+# Integration scenarios step through whole UART
+# transactions, so length limits don't fit them.
+ignore = [
+    "missing-doc-keyword",
+    "missing-doc-test-case",
+    "missing-doc-suite",
+    "missing-doc-resource-file",
+    "too-long-keyword",
+    "too-many-calls-in-keyword",
+    "too-long-test-case",
+    "too-many-calls-in-test-case",
+    "file-too-long",
+]
+
+[tool.robocop.format]
+line_length = 100
+reruns = 3
+extend_select = ["AlignTestCasesSection", "AlignKeywordsSection"]
+configure = [
+    "AlignTestCasesSection.alignment_type=auto",
+    "AlignTestCasesSection.widths=0,24",
+    "AlignTestCasesSection.handle_too_long=compact_overflow",
+    "AlignKeywordsSection.alignment_type=auto",
+    "AlignKeywordsSection.widths=0,24",
+    "AlignKeywordsSection.handle_too_long=compact_overflow",
+    "AlignKeywordsSection.align_settings_separately=True",
+]
+
+[project]
+name = "xiaomi-fans-development"
+version = "0.1.0"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+    "pyyaml>=6.0.3",
+    "pytest>=8,<10",
+    "fdt==0.3.3",
+    "toml==0.10.2",
+    "configobj==5.0.9",
+    "pycryptodomex>=3.23",
+    "msgspec[toml,yaml]>=0.22.0",
+    "tyro>=1.0.16",
+    "rich>=15.0.0",
+    "robotframework>=7.5",
+    "robotframework-robocop>=9.1.0",
+    "httpx>=0.28",
+    "websockets>=15",
+    "paho-mqtt>=2.1",
+    "construct>=2.10",
+    "psutil>=7.2",
+    "pyelftools>=0.32",
+    "requests>=2.32",
+    "robotframework-retryfailed>=0.2",
+    "telnetlib3>=2",
+    # Keep the browser revision aligned
+    # with nix-tools' pinned playwright-driver.
+    "playwright==1.64.1",
+    "matplotlib>=3.10",
+    "pyvcd>=0.5",
+]
+
+[tool.uv]
+package = false

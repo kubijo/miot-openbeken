@@ -1,0 +1,5 @@
+# This unit's stock flash: device ID, MAC, keys and Wi-Fi.
+/stock-flash/
+
+# Fetched by `just dev::cloud fetch` with a Xiaomi account.
+/xiaomi.fan.p45_mcu_*.bin
